@@ -1,0 +1,6 @@
+aiconnect-portfolio-chat
+Copyright 2026 Anthony Momanyi
+
+This product includes software developed by TensorPass (https://tensorpass.app):
+cors.mjs, cors.test.mjs and discovery.mjs come from the web-components example of
+https://github.com/tensorpass/aiconnect, under the Apache License 2.0.

@@ -1,0 +1,17 @@
+{
+  "name": "aiconnect-portfolio-chat",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A portfolio page whose AI Connect chat answers from real GitHub repos over MCP, on each visitor's own AI account.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "data": "node scripts/fetch-projects.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

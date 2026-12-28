@@ -1,0 +1,109 @@
+[
+  {
+    "id": "webhook-subscription-system",
+    "name": "webhook-subscription-system",
+    "url": "https://github.com/DevAnthonyM/webhook-subscription-system",
+    "description": "Production-grade webhook payment processing system with idempotency,  transaction safety, and comprehensive observability. Built with NestJS,  PostgreSQL, and Prisma ORM.",
+    "languages": [
+      "TypeScript",
+      "JavaScript"
+    ],
+    "topics": [],
+    "updated": "2026-02-02",
+    "summary": "webhook-subscription-system Production-grade webhook payment processing system with idempotency, transaction safety, and comprehensive observability. Built with NestJS, PostgreSQL, and Prisma ORM."
+  },
+  {
+    "id": "withdraw-page",
+    "name": "Withdraw-page",
+    "url": "https://github.com/DevAnthonyM/Withdraw-page",
+    "description": "Building a production-grade Withdraw page using React + Next.js ",
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS"
+    ],
+    "topics": [],
+    "updated": "2026-03-05",
+    "summary": "Withdraw Page — BEM Test Assignment Quick Start --- Architecture Decisions State Machine Pattern The withdrawal flow uses an explicit state machine ( idle → loading → success error ) managed via Zustand. This pattern prevents invalid state combinations (e.g., showing success and error simultaneously) and makes the UI behavior predictable and testable. This mirrors production payment gateway patterns where a transaction must always be in exactly one well-defined state. Ambiguous states in financial UIs lead to double charges, user confusion, and support escalations. Three-Layer Double-Submit Protection 1. UI Layer — Submit button disabled when form is invalid or request is in-flight 2. Store Layer — Guard clause rejects submissions unless state is idle or error 3. API Layer — idempotency key (UUID v4) ensures server-side deduplication The three-layer submit protection ensures financial transaction safety at every level of the stack. Even if layers 1 and 2 are somehow bypassed (e.g., via automated scripts or browser devtools), the idempotency key at the API layer guarantees the server will never process the same withdrawal twice. This is the same defense-in-depth approach used in production payment systems processing high transaction volumes — relying on a single layer is never sufficient when real money is involved. Idempotency Key Strategy - A NEW key is generated for each new withdrawal attempt - The SAME key is reused when retrying a failed request - This ensures retries are safe (server returns cached response) while genuinely new submissions get their own unique key Idempotency keys follow the same strategy used in Stripe's API and other production payment gateways: the key is tied to the user's intent , not the HTTP request itself. A retry is the same intent — a ne"
+  },
+  {
+    "id": "financial-tracker",
+    "name": "financial-tracker",
+    "url": "https://github.com/DevAnthonyM/financial-tracker",
+    "description": "My personal financial tracker",
+    "languages": [
+      "TypeScript",
+      "PLpgSQL",
+      "JavaScript",
+      "CSS"
+    ],
+    "topics": [],
+    "updated": "2025-11-17",
+    "summary": "PersonalMe Financial Tracker A full-stack personal finance cockpit that logs expenses in seconds, enforces category budgets, tracks emergency funds, and keeps family/business money separate. This repo contains the Next.js 14 + Supabase setup plus a living blueprint derived from docs/app requiremnts.md and docs/Technical requirements.md . Tech Stack - Frontend: Next.js 14 (App Router), TypeScript, Tailwind CSS v4, React Query, Zustand, React Hook Form, Zod, Lucide icons, Sonner toasts. - Backend: Supabase (Auth, Postgres, Edge Functions, Storage) with RLS enforced tables listed in docs/project-overview.md . - Infrastructure: Vercel for hosting, Supabase dashboard for DB + cron, JSZip/FileSaver for export bundles. Requirements Recap 1. Quick expense + income entry with keypad UX, M-Pesa fee helper, offline queue, and confirmations that display remaining budget. 2. Budget dashboard showing hero metrics, tiered categories, emergency fund progress, and next payments. 3. Alerting + calendar for recurring bills, 70/90% spend warnings, and snoozes. 4. Emergency fund, weekly/monthly reviews, MPesa fee matrix as first-week deliverables. 5. Phase 2+ adds family money tracking, business finance split, savings hub, receipt uploads, CSV/PDF/ZIP exports. Read docs/project-overview.md for a condensed version of the two requirement files. Getting Started Required environment variables Available scripts Command Purpose -------------- ---------------------------------- npm run dev Start local Next.js dev server npm run build Production build npm run start Run built app with Node npm run lint ESLint validation Project Structure Roadmap Snapshot Phase Focus ----- ----- Week 1-2 Setup, Supabase auth, quick expense/income, dashboard skeleton, emergency fund Week 3 Budget editing, alerts, paym"
+  },
+  {
+    "id": "delft3d-community-launcher",
+    "name": "delft3d-community-launcher",
+    "url": "https://github.com/DevAnthonyM/delft3d-community-launcher",
+    "description": "Unofficial open-source launcher + installer to run Delft3D 4 (Deltares) models on Windows without command lines. Not affiliated with Deltares.",
+    "languages": [
+      "C#",
+      "PowerShell",
+      "Inno Setup",
+      "Batchfile"
+    ],
+    "topics": [],
+    "updated": "2026-10-30",
+    "summary": "Delft3D 4 Community Launcher A small Windows app that runs Delft3D 4 (Delft3D-FLOW) models with the community-compiled engines, without command lines. Unofficial. Not affiliated with or endorsed by Deltares. \"Delft3D\" and \"Deltares\" are trademarks of Stichting Deltares. What it does - Choose a model folder → it finds the .mdf (dropdown if several). - Missing config d hydro.xml ? Create it for me writes one (an existing one is backed up as .bak ). - Run model : runs bin\\d hydro.exe config d hydro.xml in the model folder with PATH=bin;share;lib , exactly like Deltares' bin\\run dflow2d3d.bat . No console window, live progress, Stop button. - Shows Finished: 0 errors or the actual errors from the tri-diag file. - Try it: run the example model copies Deltares' f34 example to Documents\\Delft3D4-example and runs it. Limits: runs single-domain Delft3D-FLOW models ( .mdf ). It does not build models (grids, depths). For that, use Deltares' free GUI: https://download.deltares.nl/en/delft3d-4-gui-open-source Build Requirements: Windows 10/11 (uses the built-in .NET Framework 4.8 C# compiler) and, for the installer, Inno Setup 6. Produces dist\\Delft3D4Launcher.exe and C:\\build\\release\\Delft3D4-Community-Setup-DIMRset 2026.02.exe . Files: src\\Launcher.cs (the app), src\\make-icon.ps1 (draws the original icon), src\\app.manifest (DPI-aware, no admin), installer\\setup.iss (per-user install by default, Start-menu + optional desktop shortcut, uninstaller). Every push is built by GitHub Actions (build.yml) from this source; the run summary lists the SHA-256 of each file. Privacy The launcher collects nothing and makes no network connections. It only reads and writes files in the model folder you choose and remembers the last folder in %APPDATA%\\Delft3D4CommunityLauncher . Code signing polic"
+  },
+  {
+    "id": "noisecancellation-system",
+    "name": "NoiseCancellation-System",
+    "url": "https://github.com/DevAnthonyM/NoiseCancellation-System",
+    "description": "",
+    "languages": [
+      "Python",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Shell",
+      "Dockerfile"
+    ],
+    "topics": [],
+    "updated": "2026-09-25",
+    "summary": "Noise Cancellation System A web app for cleaning up speech recordings made in noisy places such as restaurants, cafés and events. Upload a recording (hundreds of MB is fine) and download a version with background music, crowd chatter, clatter and hum removed. It chains three free, open-source tools: Step Tool What it removes License --- --- --- --- 1. Music removal python-audio-separator with the MDX-Net Kim Vocal 2 model, or Mel-Band RoFormer for best quality Background music (keeps the voices) MIT 2. Speech cleanup DeepFilterNet3 Crowd murmur, clatter, dishes, echo, hum MIT / Apache-2.0 (alt.) Classic noise-suppression-for-voice (RNNoise LADSPA plugin) Steady noise: fans, hum, traffic GPL-3.0 Cleaning modes Mode Steps Speed on a 4-core CPU, no GPU --- --- --- Restaurant / busy venue (default) music removal (MDX) → DeepFilterNet3 ~0.8× real time: a 60-minute file takes ~50 min Best quality music removal (RoFormer) → DeepFilterNet3 ~4 min per minute of audio; use a GPU Fast speech cleanup DeepFilterNet3 only ~4 min for a 60-minute file Classic RNNoise plugin RNNoise only ~2 min for a 60-minute file \\ Measured in development. With an NVIDIA GPU the music-removal step runs 10–50× faster. A Strength setting (Natural / Strong / Maximum) controls how much noise DeepFilterNet removes. Natural leaves a trace of room sound so voices sound less processed. Measured quality On a synthetic restaurant mix (speech + music at −6 dB + three background talkers at −12 dB), measured as SI-SDR against the clean speech (higher is better): SI-SDR --- --- Original recording 4.9 dB RNNoise plugin 10.5 dB DeepFilterNet3 13.8 dB Music removal + DeepFilterNet3 ( Restaurant ) 14.3 dB Real recordings will differ, so try your own files in each mode. Limits - Nearby talkers: background chatter is red"
+  },
+  {
+    "id": "auto-ads-service",
+    "name": "auto-ads-service",
+    "url": "https://github.com/DevAnthonyM/auto-ads-service",
+    "description": "Implementing an auto adverstisemnt service",
+    "languages": [
+      "Python",
+      "TypeScript",
+      "Dockerfile",
+      "Mako",
+      "JavaScript",
+      "Shell",
+      "CSS"
+    ],
+    "topics": [],
+    "updated": "2026-03-12",
+    "summary": ""
+  },
+  {
+    "id": "school-management-system",
+    "name": "school-management-system",
+    "url": "https://github.com/DevAnthonyM/school-management-system",
+    "description": "ASP.NET Core MVC school management system with full role-based access control, CRUD operations for courses, subjects, teachers, and students, plus attendance and grade management., provides ,the crud opreations ",
+    "languages": [
+      "CSS",
+      "C#",
+      "HTML",
+      "JavaScript"
+    ],
+    "topics": [],
+    "updated": "2025-04-17",
+    "summary": "School Management System 🎓 About the Project The School Management System is a web application developed using ASP.NET Core MVC. It provides an efficient and secure platform for managing students, teachers, courses, grades, and attendance within a school environment. Features 🚀 🔐 Authentication System: Login, logout, registration, and password recovery via email. ✉️ Temporary Password: Upon registration, a temporary password with random characters is sent to the user's email. 👥 Role Management: Four user roles—Admin, Staff, Student, and Anonymous. 🏫 Course and Subject Management: Full CRUD operations for courses and subjects. 👨‍🏫 Teacher Management: Complete CRUD operations for managing teachers. 📝 Student and Grades Management: Manage students, classes, grades, and attendance. 📊 Admin Dashboard: Alerts and system notifications from staff members. 🖼️ Profile Pictures: Required for students and optional for other users. 🌐 Public API: Provides data of all students in a specific class. ❌ Custom Error Handling: Friendly error pages and complete CRUD error management. 🎨 Responsive UI: Custom and original front-end design. User Roles and Permissions 🔑 Feature Admin Staff Teacher Student Anonymous --------- ------- ------- --------- --------- ----------- Login/Logout ✅ ✅ ✅ ✅ ❌ Create Accounts ✅ ❌ ❌ ❌ ❌ CRUD Courses ✅ ✅ ❌ ❌ ❌ CRUD Subjects ✅ ✅ ❌ ❌ ❌ CRUD Teachers ✅ ✅ ❌ ❌ ❌ CRUD Students and Grades ✅ ✅ ❌ ❌ ❌ View Courses and Subjects ✅ ✅ ✅ ✅ ✅ View Grades and Status ❌ ❌ ❌ ✅ ❌ Modify Profile ✅ ✅ ✅ ✅ ❌ Attendance Tracking and Management ✅ ✅ ✅ ✅ ❌ Technologies Used 🛠️ Framework: ASP.NET Core MVC Database: SQL Server with Entity Framework Core Architecture: Repository Pattern Authentication: Identity Framework with Role Management Frontend: Bootstrap, Syncfusion Contro"
+  }
+]
